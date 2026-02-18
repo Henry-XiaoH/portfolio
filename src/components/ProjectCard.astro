@@ -1,0 +1,41 @@
+---
+interface Props {
+  title: string;
+  category: string;
+  description: string;
+  tags: string[];
+  details: string[];
+}
+
+const { title, category, description, tags, details } = Astro.props;
+---
+
+<div class="group p-8 bg-white rounded-2xl shadow-sm border border-slate-100 hover:shadow-xl hover:border-blue-200 hover:-translate-y-1 transition-all duration-300">
+  <div class="flex justify-between items-start mb-4">
+    <div>
+      <span class="text-xs font-bold tracking-wider uppercase text-blue-600 mb-1 block">{category}</span>
+      <h3 class="text-2xl font-bold text-slate-900 group-hover:text-blue-700 transition-colors">{title}</h3>
+    </div>
+  </div>
+  
+  <p class="text-slate-600 mb-6 leading-relaxed">
+    {description}
+  </p>
+
+  <ul class="space-y-3 mb-8">
+    {details.map((detail) => (
+      <li class="flex items-start gap-3 text-sm text-slate-700">
+        <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-blue-400 shrink-0"></span>
+        <span>{detail}</span>
+      </li>
+    ))}
+  </ul>
+
+  <div class="flex flex-wrap gap-2">
+    {tags.map((tag) => (
+      <span class="px-2.5 py-1 bg-slate-50 text-slate-500 rounded-md text-xs font-medium border border-slate-100">
+        #{tag}
+      </span>
+    ))}
+  </div>
+</div>

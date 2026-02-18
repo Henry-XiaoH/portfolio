@@ -1,0 +1,32 @@
+---
+const { title } = Astro.props;
+import '../styles/global.css';
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title} | HU XIAO</title>
+	</head>
+	<body class="bg-slate-50 text-slate-900 font-sans selection:bg-blue-100">
+		<nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-100">
+			<div class="max-w-4xl mx-auto px-6 py-4 flex justify-between items-center">
+				<a href="/" class="font-bold text-xl tracking-tight text-slate-900">HU <span class="text-blue-600">XIAO</span></a>
+				<div class="flex gap-8 text-sm font-medium text-slate-500">
+					<a href="#projects" class="hover:text-blue-600 transition-colors">Projects</a>
+					<a href="#experience" class="hover:text-blue-600 transition-colors">Experience</a>
+					<a href="mailto:xiao3425@gmail.com" class="px-4 py-2 bg-slate-900 text-white rounded-full hover:bg-slate-800 transition-colors">Contact</a>
+				</div>
+			</div>
+		</nav>
+		<main class="max-w-4xl mx-auto px-6 py-12 md:py-20">
+			<slot />
+		</main>
+		<footer class="text-center py-12 text-slate-500 text-sm">
+			&copy; {new Date().getFullYear()} HU XIAO. Built with Astro & Tailwind.
+		</footer>
+	</body>
+</html>
